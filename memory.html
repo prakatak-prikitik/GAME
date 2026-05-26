@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Card Game</title>
+
+  <link rel="stylesheet" href="memory.css">
+</head>
+
+<body>
+
+<div id="home" class="screen">
+
+  <h1>🧠 Memory Game</h1>
+
+  <button class="start-btn"
+    onclick="showLevel()">
+
+    START GAME
+
+  </button>
+
+</div>
+
+<div id="levelScreen" class="screen">
+
+  <h1>Pilih Level</h1>
+
+  <button class="level-btn easy"
+    onclick="setLevel('easy')">
+
+    Easy
+
+  </button>
+
+  <button class="level-btn medium"
+    onclick="setLevel('medium')">
+
+    Medium
+
+  </button>
+
+  <button class="level-btn hard"
+    onclick="setLevel('hard')">
+
+    Hard
+
+  </button>
+
+</div>
+
+<div id="readyText"
+  class="ready">
+</div>
+
+<div id="gameScreen"
+  class="screen">
+
+  <h1>🎮 Memory Card</h1>
+
+  <div class="top-bar">
+
+    <div class="info">
+
+      ⏱️ <span id="time">0</span>s |
+      🎯 <span id="moves">0</span>
+
+    </div>
+
+    <button id="pauseBtn"
+      onclick="togglePause()">
+
+      ⏸️ Pause
+
+    </button>
+
+  </div>
+
+  <div class="game"
+    id="game">
+  </div>
+
+ <div class="pause-overlay"
+  id="pauseOverlay">
+
+  <div class="pause-box">
+
+    <h1>⏸️ PAUSED</h1>
+
+    <button onclick="resumeGame()">
+      ▶️ Lanjutkan
+    </button>
+
+    <button onclick="goHome()">
+      🏠 Home
+    </button>
+
+  </div>
+
+</div>
+
+  <div class="win"
+    id="winText">
+
+    <div>
+      🎉 YOU WIN!
+    </div>
+
+    <div style="margin-top:20px;">
+
+      <button onclick="playAgain()"
+        style="
+          background:#22c55e;
+          color:white;
+        ">
+
+        PLAY AGAIN
+
+      </button>
+
+      <button onclick="goHome()"
+        style="
+          background:#ef4444;
+          color:white;
+        ">
+
+        HOME
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="memory.js"></script>
+
+</body>
+</html>

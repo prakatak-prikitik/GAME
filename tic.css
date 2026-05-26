@@ -1,0 +1,133 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0a0b10;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.game-container {
+  text-align: center;
+  position: relative;
+  background: #111420;
+  padding: 40px;
+  border-radius: 20px;
+  border: 2px solid #222538;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.btn-back {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: none;
+  border: 1px solid #ff2244;
+  color: #ff2244;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-back:hover {
+  background: #ff2244;
+  color: white;
+  box-shadow: 0 0 10px #ff2244;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.status {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  color: #8a8fbc;
+}
+
+.player-x { color: #ff2244; font-weight: bold; text-shadow: 0 0 8px #ff2244; }
+.player-o { color: #00eeff; font-weight: bold; text-shadow: 0 0 8px #00eeff; }
+
+/* Grid Board 3x3 */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 15px;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+
+.cell {
+  background: #1a1d2e;
+  border: 2px solid #2d3250;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cell:hover {
+  background: #22273f;
+  border-color: #444c7e;
+}
+
+/* Penanda X dan O di dalam cell */
+.cell.x {
+  color: #ff2244;
+  text-shadow: 0 0 15px #ff2244;
+}
+
+.cell.o {
+  color: #00eeff;
+  text-shadow: 0 0 15px #00eeff;
+}
+
+/* Garis kemenangan */
+.cell.win-cell {
+  background: #253331;
+  border-color: #00ff88;
+  animation: pulse 1s infinite alternate;
+}
+
+.btn-restart {
+  background: #ff2244;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(255, 34, 68, 0.3);
+  transition: 0.3s;
+}
+
+.btn-restart:hover {
+  background: #ff4466;
+  box-shadow: 0 0 20px #ff2244;
+  transform: translateY(-2px);
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 5px #00ff88; }
+  to { box-shadow: 0 0 20px #00ff88; }
+}

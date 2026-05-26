@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TURBO DASH — Balapan Mobil</title>
+  <link rel="stylesheet" href="racing.css">
+</head>
+<body>
+
+<div id="game-wrapper">
+  <canvas id="gameCanvas" width="480" height="600"></canvas>
+
+  <!-- HUD Samping & Atas -->
+  <div id="hud">
+    <div class="hud-block">
+      <div class="hud-label">SKOR</div>
+      <div class="hud-value" id="score-display">0</div>
+    </div>
+    <div class="hud-block" style="align-items:center">
+      <div class="hud-label">LEVEL</div>
+      <div class="hud-value" id="level-display">1</div>
+    </div>
+    <div class="hud-block" style="align-items:flex-end">
+      <div class="hud-label">TERBAIK</div>
+      <div class="hud-value" id="best-display">0</div>
+    </div>
+  </div>
+
+  <div id="speed-bar-wrap">
+    <div id="speed-bar" style="height:0%"></div>
+  </div>
+
+  <div id="lives-bar">
+    <div class="heart" id="h1">❤️</div>
+    <div class="heart" id="h2">❤️</div>
+    <div class="heart" id="h3">❤️</div>
+  </div>
+
+  <div id="level-flash"></div>
+  <div class="scanline"></div>
+
+  <!-- Screen: Start Menu -->
+  <div id="start-screen" class="screen">
+    <div id="title-logo">🏁 ARCADE RACING</div>
+    <div class="screen-title">TURBO DASH</div>
+    <div class="screen-sub">BALAPAN EKSTREM — HINDARI SEMUA RINTANGAN</div>
+    <button class="btn" onclick="startGame()">▶ MULAI BALAPAN</button>
+    <div class="instructions">
+      <span>← →</span> atau <span>A D</span> — Gerakkan Mobil<br>
+      <span>↑</span> atau <span>W</span> — Turbo / Percepat<br>
+      <span>ESC</span> atau <span>P</span> — Jeda Game<br>
+      Hindari mobil lawan · Kumpulkan poin
+    </div>
+  </div>
+
+  <!-- Screen: Pause Menu -->
+  <div id="pause-screen" class="screen hidden">
+    <div class="screen-title" style="color: var(--neon-yellow); text-shadow: 0 0 30px rgba(255,220,0,0.4)">GAME JEDA</div>
+    <div class="screen-sub">ISTIRAHAT SEJENAK SEBELUM GAS LAGI</div>
+    <button class="btn" onclick="resumeGame()" style="border-color: var(--neon-cyan); color: var(--neon-cyan)">▶ LANJUT</button>
+    <!-- Diubah mengarah ke Game Hub -->
+    <button class="btn" onclick="backToHub()">⌂ KELUAR KE HUB</button>
+  </div>
+
+  <!-- Screen: Game Over -->
+  <div id="gameover-screen" class="screen hidden">
+    <div class="screen-title">GAME OVER</div>
+    <div class="screen-sub">KAMU KALAH — COBA LAGI!</div>
+    <div class="score-display" id="final-score">0</div>
+    <div class="best-score">REKOR TERBAIK: <span id="best-score-go">0</span></div>
+    <button class="btn" onclick="startGame()">↺ MAIN LAGI</button>
+    <!-- Diubah mengarah ke Game Hub -->
+    <button class="btn" onclick="backToHub()" style="border-color:#00eeff;color:#00eeff">⌂ KELUAR</button>
+  </div>
+</div>
+
+<script src="racing.js"></script>
+</body>
+</html>
